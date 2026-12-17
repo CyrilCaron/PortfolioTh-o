@@ -169,29 +169,14 @@
 
   var panels = [].slice.call(document.querySelectorAll('.panel'));
   if (panels.length) initHome();
+  else { var snaps = [].slice.call(document.querySelectorAll('[data-snap]')); if (snaps.length) initSnap(snaps); }
   if (document.querySelector('.pf-grid')) initPortfolio();
   if (document.querySelector('.pj')) initProjet();
   initCommon();
 
-  function initHome() {
-    // Section active : fond, menu, pagination, apparition du contenu
-    var navLinks = document.querySelectorAll('.nav a, .pager a');
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        // une section est « active » quand elle occupe près de la moitié de l'écran (même si elle est plus haute que lui)
-        if (!en.isIntersecting) return;
-        // le contenu apparaît dès qu'un bon morceau de la section est visible
-        if (en.intersectionRatio >= 0.15 || en.intersectionRect.height > innerHeight * 0.2) en.target.classList.add('in');
-        if (en.intersectionRatio < 0.45 && en.intersectionRect.height < innerHeight * 0.45) return;
-        panels.forEach(function (p) { p.classList.toggle('cur', p === en.target); });
-        sectionBg = en.target.dataset.bg;
-        setBg(sectionBg);
-        navLinks.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id); });
-      });
-    }, { threshold: [0, 0.15, 0.3, 0.45, 0.6] });
-    panels.forEach(function (s) { io.observe(s); });
-    panels[0].classList.add('in', 'cur');
-
+  // Défilement section par section : accueil (.panel) et pages univers ([data-snap])
+  function initSnap(panels) {
+    function topOf(el) { return el.getBoundingClientRect().top + scrollY; }
     /* --- Défilement section par section (ordinateur) ---
        - la molette et le pavé tactile sont cumulés : un geste = une section, quelle que soit l'inertie ;
        - verrou tant que l'animation tourne ET tant que le geste continue (inertie du pavé tactile) ;
@@ -222,7 +207,7 @@
     function goTo(i) {
       i = Math.max(0, Math.min(panels.length - 1, i));
       cooldown = performance.now() + (reduce ? 0 : 850) + 300; // animation + petite pause
-      scrollToY(panels[i].offsetTop);
+      scrollToY(topOf(panels[i]));
     }
     function canLeave(dir) {
       var r = panels[indexNow()].getBoundingClientRect();
@@ -266,7 +251,7 @@
       snapTimer = setTimeout(function () {
         if (anim || performance.now() - lastWheel < 300) return;
         var best = 0, d = Infinity;
-        panels.forEach(function (p, i) { var x = Math.abs(p.offsetTop - scrollY); if (x < d) { d = x; best = i; } });
+        panels.forEach(function (p, i) { var x = Math.abs(topOf(p) - scrollY); if (x < d) { d = x; best = i; } });
         var p = panels[best];
         if (d > 2 && d < innerHeight * 0.5 && p.offsetHeight <= innerHeight + 4) goTo(best);
       }, 220);
@@ -285,8 +270,31 @@
     // arrivée depuis une autre page avec une ancre (#contact…)
     if (location.hash) {
       var t = document.querySelector(location.hash);
-      if (t && panels.indexOf(t) > -1) setTimeout(function () { window.scrollTo(0, t.offsetTop); }, 0);
+      if (t && panels.indexOf(t) > -1) setTimeout(function () { window.scrollTo(0, topOf(t)); }, 0);
     }
+
+  }
+
+  function initHome() {
+    // Section active : fond, menu, pagination, apparition du contenu
+    var navLinks = document.querySelectorAll('.nav a, .pager a');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        // une section est « active » quand elle occupe près de la moitié de l'écran (même si elle est plus haute que lui)
+        if (!en.isIntersecting) return;
+        // le contenu apparaît dès qu'un bon morceau de la section est visible
+        if (en.intersectionRatio >= 0.15 || en.intersectionRect.height > innerHeight * 0.2) en.target.classList.add('in');
+        if (en.intersectionRatio < 0.45 && en.intersectionRect.height < innerHeight * 0.45) return;
+        panels.forEach(function (p) { p.classList.toggle('cur', p === en.target); });
+        sectionBg = en.target.dataset.bg;
+        setBg(sectionBg);
+        navLinks.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id); });
+      });
+    }, { threshold: [0, 0.15, 0.3, 0.45, 0.6] });
+    panels.forEach(function (s) { io.observe(s); });
+    panels[0].classList.add('in', 'cur');
+
+    initSnap(panels);
 
     // Survol d'un service ou d'un projet : sa photo passe en plein écran
     if (matchMedia('(hover: hover)').matches) document.querySelectorAll('[data-hover-bg]').forEach(function (el) {

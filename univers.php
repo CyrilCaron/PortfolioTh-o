@@ -52,7 +52,7 @@ include __DIR__ . '/partials/head.php';
 <?php include __DIR__ . '/partials/header.php'; ?>
 
 <?php if (!empty($u['video'])): // 1er écran : la vidéo à la une seule, plein écran ?>
-<section class="un-reel" aria-label="Vidéo à la une">
+<section class="un-reel" data-snap aria-label="Vidéo à la une">
   <div class="un-reel-foot">
     <div class="un-reel-cap">
       <p class="eyebrow" data-cap-k><?= e($u['video_titre'] ?? 'À la une') ?></p>
@@ -65,7 +65,7 @@ include __DIR__ . '/partials/head.php';
   </div>
 </section>
 <?php if ($vitrine): // 2e écran : les projets vidéo, qui prennent le fond au survol ?>
-<section class="un-show" id="videos" aria-label="Projets vidéo">
+<section class="un-show" id="videos" data-snap aria-label="Projets vidéo">
   <div class="sc">
 <?php if (count($vitrineCats) > 1): ?>
     <ul class="sc-filters" role="list">
@@ -91,7 +91,7 @@ include __DIR__ . '/partials/head.php';
 <?php endif; ?>
 
 <main class="pf" id="contenu">
-  <div class="un-hero">
+  <div class="un-hero" data-snap>
   <section class="pf-head un-head">
     <a class="link pf-back" href="index.php"><span aria-hidden="true">←</span> TF Production</a>
     <p class="eyebrow"><?= e($u['menu']) ?> · Bruay-la-Buissière + 40 km</p>
@@ -107,17 +107,19 @@ include __DIR__ . '/partials/head.php';
 
   </div>
 
-  <header class="un-sec">
-    <p class="eyebrow">Prestations</p>
-    <h2 class="title">Ce que je <em>réalise</em> pour vous</h2>
-  </header>
-  <section class="cols un-cols" aria-label="Prestations">
+  <section class="un-snap" data-snap aria-labelledby="un-presta-t">
+    <header class="un-sec">
+      <p class="eyebrow">Prestations</p>
+      <h2 class="title" id="un-presta-t">Ce que je <em>réalise</em> pour vous</h2>
+    </header>
+    <div class="cols un-cols">
 <?php foreach ($u['points'] as [$t, $d]): ?>
-    <article class="col"><h3><?= e($t) ?></h3><p><?= e($d) ?></p></article>
+      <article class="col"><h3><?= e($t) ?></h3><p><?= e($d) ?></p></article>
 <?php endforeach; ?>
+    </div>
   </section>
 
-  <section class="un-offres">
+  <section class="un-offres un-snap" data-snap>
     <header class="un-sec">
       <p class="eyebrow">Offres</p>
       <h2 class="title">Des formules <em>claires</em></h2>
@@ -143,7 +145,7 @@ include __DIR__ . '/partials/head.php';
   </section>
 
 <?php if ($liste): ?>
-  <section id="projets" class="un-projets">
+  <section id="projets" class="un-projets un-snap" data-snap>
     <header class="un-sec">
       <p class="eyebrow">Réalisations</p>
       <h2 class="title">Quelques <em>projets</em></h2>
@@ -160,6 +162,7 @@ include __DIR__ . '/partials/head.php';
   </section>
 <?php endif; ?>
 
+  <div class="un-snap un-fin" data-snap>
   <section class="pf-cta">
     <p class="eyebrow">Un projet en tête ?</p>
     <h2 class="title">Parlons-en, <em>sans engagement</em></h2>
@@ -173,10 +176,11 @@ include __DIR__ . '/partials/head.php';
 <?php endforeach; ?>
     <a href="carte-cadeau.php">Carte cadeau</a>
   </nav>
+  </div>
 
 </main>
 
-<footer class="site-foot">
+<footer class="site-foot" data-snap>
 <?php include __DIR__ . '/partials/footer.php'; ?>
 </footer>
 
