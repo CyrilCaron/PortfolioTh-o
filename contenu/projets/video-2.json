@@ -1,0 +1,26 @@
+{
+  "ordre": 4,
+  "slug": "video-2",
+  "dossier": "video-2",
+  "titre": "Vidéo 2",
+  "type": "video",
+  "categorie": "Vidéo",
+  "annee": "",
+  "client": "",
+  "lieu": "",
+  "livrables": "",
+  "une": false,
+  "publie": true,
+  "couverture": "https://i.ytimg.com/vi/v37YyKe-i-c/hqdefault.jpg",
+  "apercu": "",
+  "youtube": "v37YyKe-i-c",
+  "resume": "",
+  "blocs": [
+    {
+      "type": "video",
+      "url": "https://youtu.be/v37YyKe-i-c",
+      "poster": "https://i.ytimg.com/vi/v37YyKe-i-c/hqdefault.jpg",
+      "legende": ""
+    }
+  ]
+}

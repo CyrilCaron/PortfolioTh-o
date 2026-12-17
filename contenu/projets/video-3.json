@@ -1,0 +1,26 @@
+{
+  "ordre": 5,
+  "slug": "video-3",
+  "dossier": "video-3",
+  "titre": "Vidéo 3",
+  "type": "video",
+  "categorie": "Vidéo",
+  "annee": "",
+  "client": "",
+  "lieu": "",
+  "livrables": "",
+  "une": false,
+  "publie": true,
+  "couverture": "https://i.ytimg.com/vi/r7JYuhyOPOg/hqdefault.jpg",
+  "apercu": "",
+  "youtube": "r7JYuhyOPOg",
+  "resume": "",
+  "blocs": [
+    {
+      "type": "video",
+      "url": "https://youtu.be/r7JYuhyOPOg",
+      "poster": "https://i.ytimg.com/vi/r7JYuhyOPOg/hqdefault.jpg",
+      "legende": ""
+    }
+  ]
+}

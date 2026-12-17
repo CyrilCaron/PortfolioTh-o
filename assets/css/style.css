@@ -511,6 +511,12 @@ html.tx-arrive main *,html.tx-arrive main *::before,html.tx-arrive main *::after
 .has-reel .bg-video{transition:opacity .8s ease}
 .has-reel .bg-shade{transition:opacity .8s ease}
 .has-reel.at-reel .bg-shade{opacity:.25}
+.has-reel.at-show .bg-shade{opacity:.4}
+.un-show{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:24px;padding:110px var(--pad) 40px}
+.un-show .sc{flex:0 1 auto}
+.un-show-down{align-self:center}
+.bg-yt{overflow:hidden;background:#000}
+.bg-yt iframe{position:absolute;top:50%;left:50%;width:max(100vw,177.78vh);height:max(56.25vw,100vh);transform:translate(-50%,-50%) scale(1.15);border:0;pointer-events:none}
 .un-reel-cap{padding:18px 24px;border-radius:var(--radius);background:rgba(7,8,26,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.18)}
 .un-reel-cap .eyebrow{margin-bottom:6px}
 .un-reel-t{margin:0;font-family:var(--serif);font-size:clamp(26px,3vw,40px);line-height:1.05}
@@ -707,6 +713,7 @@ html.tx-arrive main *,html.tx-arrive main *::before,html.tx-arrive main *::after
 /* Vidéo à la une sur mobile */
 @media (max-width:760px){
   .un-reel{gap:14px;padding:84px 16px 22px}
+  .un-show{padding:90px 16px 28px;justify-content:flex-start}
   .un-reel-foot{flex-direction:column;align-items:stretch;gap:12px}
   .un-reel-ctl{justify-content:space-between}
   .sc{flex-direction:column;align-items:stretch;justify-content:flex-end;gap:14px}

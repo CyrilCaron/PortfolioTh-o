@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 function e(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); }
 // Images en WebP, 3 tailles : '' = 1800 px, 'm' = 1000 px, 's' = 520 px
-function img(string $id, string $size = ''): string { return 'assets/img/' . $id . ($size ? '-' . $size : '') . '.webp'; }
-function srcset(string $id): string { return img($id, 's') . ' 520w, ' . img($id, 'm') . ' 1000w, ' . img($id) . ' 1800w'; }
+function img(string $id, string $size = ''): string { if (str_starts_with($id, 'http')) return $id; return 'assets/img/' . $id . ($size ? '-' . $size : '') . '.webp'; }
+function srcset(string $id): string { if (str_starts_with($id, 'http')) return $id . ' 480w'; return img($id, 's') . ' 520w, ' . img($id, 'm') . ' 1000w, ' . img($id) . ' 1800w'; }
 
 $site = [
     'nom'       => 'TF Production',
