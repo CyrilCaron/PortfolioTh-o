@@ -10,43 +10,86 @@
      S'applique à tous les liens vers une autre page du site (fichier .php ou dossier).
      Exclus : liens externes, nouvel onglet, téléchargements, ancres de la même page, et data-no-tx. */
   var tx = document.getElementById('tx');
-  var arriving = root.classList.contains('tx-arrive');
-  try { sessionStorage.removeItem('tf-tx'); } catch (e) {}
+  var arriving = root.classList.contains('tx-arrive'), intro = root.classList.contains('tx-intro');
+  try { sessionStorage.removeItem('tf-tx'); sessionStorage.setItem('tf-open', '1'); } catch (e) {}
   function loadTx() { if (tx) tx.querySelectorAll('img[data-src]').forEach(function (i) { if (!i.getAttribute('src')) i.src = i.dataset.src; }); }
-
-  if (arriving && tx) {
-    // on arrive par la transition : les photos couvrent l'écran le temps que le fond soit prêt, puis repartent
-    tx.classList.add('cover');
+  function bgReady(max) {
     var first = document.querySelector('.bg img.on');
     var ready = first && first.decode ? first.decode().catch(function () {}) : Promise.resolve();
-    Promise.race([ready, wait(900)]).then(function () { return wait(200); }).then(function () {
-      root.classList.remove('tx-arrive');
-      tx.classList.remove('cover'); tx.classList.add('out');
-      setTimeout(function () { tx.classList.remove('out'); }, 1500);
-    });
-  } else {
-    root.classList.remove('tx-arrive');
+    return Promise.race([ready, wait(max)]);
   }
 
-  // Vidéo de fond (pages univers) : fondu une fois qu'elle joue
-  var bgv = document.querySelector('.bg-video');
-  if (bgv) {
-    var show = function () { bgv.classList.add('on'); };
-    if (bgv.readyState >= 3) show(); else bgv.addEventListener('playing', show, { once: true });
-    // page /video : voile léger tant que la vidéo à la une est à l'écran, bouton son, son coupé en descendant
-    var reel = document.querySelector('.un-reel'), snd = document.querySelector('.un-sound');
-    if (reel) {
-      var setSound = function (on) {
-        bgv.muted = !on;
-        if (on) { bgv.play().catch(function () {}); }
-        snd.setAttribute('aria-pressed', on ? 'true' : 'false');
-        snd.querySelector('.un-sound-l').textContent = on ? 'Couper le son' : 'Activer le son';
-      };
-      snd.addEventListener('click', function () { setSound(bgv.muted); });
+  if (intro && tx) {
+    // ouverture du site : les photos arrivent de partout, le logo apparaît, puis tout repart
+    loadTx();
+    var imgs = [].slice.call(tx.querySelectorAll('img'));
+    var loaded = Promise.all(imgs.map(function (i) { return i.complete ? 0 : new Promise(function (r) { i.onload = i.onerror = r; }); }));
+    Promise.race([loaded, wait(1200)]).then(function () {
+      tx.classList.add('in');
+      return wait(1350);
+    }).then(function () { return bgReady(600); }).then(function () {
+      root.classList.remove('tx-intro');
+      tx.classList.remove('in'); tx.classList.add('out');
+      setTimeout(function () { tx.classList.remove('out'); }, 1500);
+    });
+  } else if (arriving && tx) {
+    // arrivée depuis une autre page : voile + logo déjà dessiné, qui se lève dès que le fond est prêt
+    tx.classList.add('lite', 'cover');
+    bgReady(500).then(function () { return wait(80); }).then(function () {
+      root.classList.remove('tx-arrive', 'tx-lite');
+      tx.classList.remove('cover'); tx.classList.add('out');
+      setTimeout(function () { tx.classList.remove('out', 'lite'); }, 450);
+    });
+  } else {
+    root.classList.remove('tx-arrive', 'tx-lite', 'tx-intro');
+  }
+
+  // Vidéos de fond (pages univers). Page /video : la vidéo à la une, puis l'aperçu du projet survolé.
+  var vids = [].slice.call(document.querySelectorAll('.bg-video'));
+  if (vids.length) {
+    var une = vids[0], active = une;
+    var fadeIn = function (v) { if (v.readyState >= 3) v.classList.add('on'); else v.addEventListener('playing', function () { if (v === active) v.classList.add('on'); }, { once: true }); };
+    fadeIn(une);
+    var snd = document.querySelector('.un-sound');
+    var setSound = function (on) {
+      vids.forEach(function (v) { v.muted = true; });
+      active.muted = !on;
+      if (on) active.play().catch(function () {});
+      if (snd) { snd.setAttribute('aria-pressed', on ? 'true' : 'false'); snd.querySelector('.un-sound-l').textContent = on ? 'Couper le son' : 'Activer le son'; }
+    };
+    var show = function (v) {
+      if (!v || v === active) return;
+      var son = !active.muted;
+      if (!v.src && v.dataset.src) v.src = v.dataset.src;
+      v.currentTime = 0; v.play().catch(function () {});
+      var prev = active; active = v;
+      fadeIn(v);
+      prev.classList.remove('on');
+      setTimeout(function () { if (prev !== active && prev !== une) prev.pause(); }, 900);
+      setSound(son);
+    };
+    var tiles = [].slice.call(document.querySelectorAll('.sc-tile'));
+    var sc = document.querySelector('.sc'), capK = document.querySelector('[data-cap-k]'), capDef = capK ? capK.textContent : '';
+    tiles.forEach(function (t) {
+      var v = vids.filter(function (x) { return x.dataset.v === t.dataset.v; })[0];
+      var go = function () { tiles.forEach(function (o) { o.classList.toggle('cur', o === t); }); sc.classList.add('hov'); show(v); if (capK) capK.textContent = t.querySelector('.sc-t').textContent + ' · ' + t.querySelector('.sc-c').textContent; };
+      t.addEventListener('mouseenter', go); t.addEventListener('focus', go);
+      // aperçu préchargé au premier passage près de la grille
+      t.addEventListener('pointerenter', function () { if (v && !v.src) { v.preload = 'auto'; v.src = v.dataset.src; } }, { once: true });
+    });
+    if (sc) sc.addEventListener('mouseleave', function () { tiles.forEach(function (o) { o.classList.remove('cur'); }); sc.classList.remove('hov'); show(une); if (capK) capK.textContent = capDef; });
+    // filtres par catégorie
+    var fb = [].slice.call(document.querySelectorAll('.sc-filters button'));
+    fb.forEach(function (b) { b.addEventListener('click', function () {
+      fb.forEach(function (x) { x.classList.toggle('on', x === b); });
+      tiles.forEach(function (t) { t.classList.toggle('out', b.dataset.f !== '*' && t.dataset.cat !== b.dataset.f); });
+    }); });
+    if (snd) {
+      snd.addEventListener('click', function () { setSound(active.muted); });
       var onScroll = function () {
         var top = window.scrollY < innerHeight * 0.45;
         document.body.classList.toggle('at-reel', top);
-        if (!top && !bgv.muted) setSound(false);
+        if (!top && !active.muted) setSound(false);
       };
       window.addEventListener('scroll', onScroll, { passive: true });
       onScroll();
@@ -66,13 +109,13 @@
     if (!tx || reduce) return;
     ev.preventDefault();
     if (tx.classList.contains('in')) return;
-    loadTx();
     try { sessionStorage.setItem('tf-tx', '1'); } catch (e) {}
-    tx.classList.add('in');
-    setTimeout(function () { location.href = url.href; }, 1250);
+    tx.classList.remove('out', 'cover');
+    tx.classList.add('lite', 'in');
+    setTimeout(function () { location.href = url.href; }, 480);
   });
   // retour arrière du navigateur : on retire le voile resté affiché
-  addEventListener('pageshow', function (ev) { if (ev.persisted && tx) { tx.className = 'tx'; root.classList.remove('tx-arrive'); } });
+  addEventListener('pageshow', function (ev) { if (ev.persisted && tx) { tx.className = 'tx'; root.classList.remove('tx-arrive', 'tx-lite', 'tx-intro'); } });
 
   /* ---------- Fond plein écran ----------
      Seule la photo de la première section est chargée avec la page ; les autres arrivent

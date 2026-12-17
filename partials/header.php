@@ -21,7 +21,7 @@ $menu = ['accueil' => 'Accueil', 'services' => 'Services', 'offres' => 'Offres',
 <?php endforeach; ?>
   </nav>
 <?php if (!empty($noel)): // bouton toujours présent pour garder le menu centré, actif sur sa page ?>
-  <a class="gift-top<?= ($current ?? '') === 'cadeau' ? ' on" aria-current="page' : '' ?>" href="carte-cadeau.php"><span aria-hidden="true">✦</span> Carte cadeau</a>
+  <a class="gift-top<?= ($current ?? '') === 'cadeau' ? ' on" aria-current="page' : '' ?>" href="carte-cadeau.php">Carte cadeau</a>
 <?php endif; ?>
   <a class="btn btn-sm" href="<?= $base ?>#contact">Devis <span aria-hidden="true">↘</span></a>
   <button type="button" class="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-mobile"><span></span><span></span></button>
@@ -35,7 +35,7 @@ $menu = ['accueil' => 'Accueil', 'services' => 'Services', 'offres' => 'Offres',
     <a href="<?= $href ?>" style="--i:<?= $k++ ?>"><small><?= sprintf('%02d', $k) ?></small><?= $label ?></a>
 <?php endforeach; ?>
     <a href="portfolio.php" style="--i:<?= $k++ ?>"><small>+</small>Tout le portfolio</a>
-    <a href="carte-cadeau.php" style="--i:<?= $k++ ?>"><small>✦</small>Carte cadeau</a>
+    <a href="carte-cadeau.php" style="--i:<?= $k++ ?>"><small>+</small>Carte cadeau</a>
   </nav>
   <div class="mmenu-foot">
     <a class="btn" href="<?= $base ?>#contact">Demander un devis <span aria-hidden="true">↘</span></a>

@@ -1,8 +1,7 @@
 <?php
 /*
- * Transition entre pages : les photos envahissent l'écran puis s'en vont.
- * Page de départ : un clic sur un lien interne ajoute la classe "in" (les photos arrivent), puis on change de page.
- * Page d'arrivée : le voile commence couvert ("cover") puis passe en "out" (les photos repartent).
+ * Ouverture du site (1re page de la visite) : les photos envahissent l'écran puis s'en vont (classe html "tx-intro").
+ * Entre deux pages : transition rapide "lite", un voile sombre et le logo qui se dessine (~0,5 s), puis le voile se lève.
  * Les vignettes sont petites (520 px, WebP) et ne se chargent qu'une fois la page prête, sauf à l'arrivée.
  */
 $txImgs = ['p1', 'p8', 'p2', 'p6', 'p7', 'p3', 'p4', 'p5', 'p9'];
@@ -23,4 +22,4 @@ $cols = 5; $rows = 4; $n = 0;
 <?php endfor; endfor; ?>
   <span class="tx-logo"><?php $logoSize = 64; $logoT = ''; $logoF = ''; include __DIR__ . '/logo.php'; ?></span>
 </div>
-<script>/* à l'arrivée, les vignettes (déjà en cache) s'affichent tout de suite */if(document.documentElement.classList.contains('tx-arrive'))document.querySelectorAll('#tx img').forEach(function(i){i.src=i.dataset.src})</script>
+<script>/* ouverture du site : les vignettes se chargent tout de suite pour l'animation d'intro */if(document.documentElement.classList.contains('tx-intro'))document.querySelectorAll('#tx img').forEach(function(i){i.src=i.dataset.src})</script>

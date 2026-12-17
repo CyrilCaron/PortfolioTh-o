@@ -20,6 +20,9 @@ $filtre = $u['projets'];
 $liste = array_values(array_filter($projets, fn($p) =>
     (!isset($filtre['type']) || $p[7] === $filtre['type']) &&
     (!isset($filtre['categories']) || in_array($p[1], $filtre['categories'], true))));
+// Vitrine vidéo (page /video) : projets vidéo publiés qui ont un aperçu (champ « apercu » du JSON)
+$vitrine = array_values(array_filter($fiches, fn($j) => ($j['type'] ?? '') === 'video' && !empty($j['apercu'])));
+$vitrineCats = array_values(array_unique(array_column($vitrine, 'categorie')));
 $devis = 'index.php?formule=' . rawurlencode($u['formule']) . '#contact';
 
 $pageTitle = $u['titre'] . ' · ' . $site['nom'];
@@ -32,26 +35,50 @@ include __DIR__ . '/partials/head.php';
 
 <div class="bg" aria-hidden="true">
   <img src="<?= img($heroImg) ?>" srcset="<?= srcset($heroImg) ?>" sizes="100vw" alt="" class="on" fetchpriority="high">
-<?php if (!empty($u['video'])): // vidéo en boucle, muette au départ (bouton son) ; l'image reste dessous pendant le chargement ?>
-  <video class="bg-video" autoplay muted loop playsinline preload="auto" poster="<?= img($heroImg, 'm') ?>">
+<?php if (!empty($u['video'])): // vidéo à la une (muette, bouton son) + aperçu de chaque projet vidéo, chargé au survol ?>
+  <video class="bg-video on-start" data-v="une" autoplay muted loop playsinline preload="auto" poster="<?= img($heroImg, 'm') ?>">
     <source src="assets/video/<?= e($u['video']) ?>-m.mp4" type="video/mp4" media="(max-width:760px)">
     <source src="assets/video/<?= e($u['video']) ?>.mp4" type="video/mp4">
   </video>
+<?php foreach ($vitrine as $v): ?>
+  <video class="bg-video" data-v="<?= e($v['slug']) ?>" data-src="<?= e($v['apercu']) ?>" muted loop playsinline preload="none"></video>
+<?php endforeach; ?>
 <?php endif; ?>
   <div class="bg-shade"></div>
 </div>
 
 <?php include __DIR__ . '/partials/header.php'; ?>
 
-<?php if (!empty($u['video'])): // 1er écran : la vidéo seule, en grand ?>
-<section class="un-reel" aria-label="Vidéo à la une">
-  <div class="un-reel-cap">
-    <p class="eyebrow"><?= e($u['video_titre'] ?? 'À la une') ?></p>
-    <p class="un-reel-t"><?= e($u['menu']) ?> <em>· TF Production</em></p>
+<?php if (!empty($u['video'])): // 1er écran : la vidéo à la une, et les projets vidéo qui prennent le fond au survol ?>
+<section class="un-reel" aria-label="Projets vidéo">
+  <div class="sc">
+<?php if (count($vitrineCats) > 1): ?>
+    <ul class="sc-filters" role="list">
+      <li><button type="button" class="on" data-f="*">Tous</button></li>
+<?php foreach ($vitrineCats as $c): ?>
+      <li><button type="button" data-f="<?= e($c) ?>"><?= e($c) ?></button></li>
+<?php endforeach; ?>
+    </ul>
+<?php endif; ?>
+    <div class="sc-grid">
+<?php foreach ($vitrine as $v): ?>
+      <a class="sc-tile" href="<?= lien_projet($v['slug']) ?>" data-v="<?= e($v['slug']) ?>" data-cat="<?= e($v['categorie']) ?>">
+        <span class="sc-t"><?= e($v['titre']) ?></span>
+        <img src="<?= img($v['couverture'], 's') ?>" alt="" width="520" height="293" decoding="async">
+        <span class="sc-c"><?= e(implode(' · ', array_filter([$v['categorie'], $v['annee']]))) ?></span>
+      </a>
+<?php endforeach; ?>
+    </div>
   </div>
-  <div class="un-reel-ctl">
-    <button type="button" class="un-sound" aria-pressed="false"><svg class="un-sound-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="un-sound-l">Activer le son</span></button>
-    <a class="un-down" href="#contenu" aria-label="Voir la suite">↓</a>
+  <div class="un-reel-foot">
+    <div class="un-reel-cap">
+      <p class="eyebrow" data-cap-k><?= e($u['video_titre'] ?? 'À la une') ?></p>
+      <p class="un-reel-t"><?= e($u['menu']) ?> <em>· TF Production</em></p>
+    </div>
+    <div class="un-reel-ctl">
+      <button type="button" class="un-sound" aria-pressed="false"><svg class="un-sound-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="un-sound-l">Activer le son</span></button>
+      <a class="un-down" href="#contenu" aria-label="Voir la suite">↓</a>
+    </div>
   </div>
 </section>
 <?php endif; ?>

@@ -47,7 +47,7 @@ include __DIR__ . '/partials/head.php';
     <div class="hero-foot">
       <div class="hero-pitch">
 <?php if ($noel): ?>
-        <a class="gift-pill" href="carte-cadeau.php"><span aria-hidden="true">✦</span> Idée cadeau de Noël : la carte cadeau <span aria-hidden="true">→</span></a>
+        <a class="gift-pill" href="carte-cadeau.php">Idée cadeau de Noël : la carte cadeau <span aria-hidden="true">→</span></a>
 <?php endif; ?>
         <p><?= e($site['accroche']) ?></p>
         <a class="btn" href="#contact">Demander un devis <span aria-hidden="true">↘</span></a>
@@ -103,8 +103,8 @@ include __DIR__ . '/partials/head.php';
   <section id="offres" class="panel" data-bg="<?= $fonds['offres'] ?>">
     <div class="panel-head">
       <p class="eyebrow">Offres</p>
-      <h2 class="title">Des prix <em>clairs</em>, sans surprise</h2>
-      <p class="lead">Une prestation ponctuelle ou un suivi chaque mois. Vous savez ce que vous payez avant de commencer.</p>
+      <h2 class="title">Des offres <em>claires</em>, sans surprise</h2>
+      <p class="lead">Une prestation ponctuelle ou un suivi chaque mois. Une fourchette de prix pour vous repérer, puis un devis gratuit et précis avant de commencer.</p>
     </div>
     <div class="offers">
 <?php foreach ($formules as [$nom, $prix, $details, $vedette]): ?>

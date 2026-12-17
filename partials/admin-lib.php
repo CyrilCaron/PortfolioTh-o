@@ -91,6 +91,7 @@ function nettoyer_projet(array $in, array $existant, array $bib): array {
         'publie'     => !empty($in['publie']),
         'couverture' => photo_ok($in['couverture'] ?? '', $bib) ?: ($bib[0] ?? ''),
         'resume'     => txt($in['resume'] ?? '', 300),
+        'apercu'     => $existant['apercu'] ?? '', // vidéo de survol sur la page /video (assets/video/…)
         'blocs'      => [],
     ];
     foreach (is_array($in['blocs'] ?? null) ? $in['blocs'] : [] as $b) {

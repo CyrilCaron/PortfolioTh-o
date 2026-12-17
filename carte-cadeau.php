@@ -33,16 +33,24 @@ include __DIR__ . '/partials/head.php';
       </div>
     </div>
 
-    <!-- La carte, en verre -->
+    <!-- La carte à la une : modèle Noël pendant les fêtes, sinon Classique -->
+<?php $une = $noel ? 'noel' : 'classique'; ?>
     <div class="gc-card" aria-hidden="true">
-      <div class="gc-card-in">
-        <span class="gc-logo"><?php $logoSize = 46; $logoT = ''; $logoF = ''; include __DIR__ . '/partials/logo.php'; ?></span>
-        <p class="gc-k">Carte cadeau</p>
-        <p class="gc-v">Montant <em>libre</em></p>
-        <p class="gc-s">Photo · Vidéo · Réseaux sociaux</p>
-        <p class="gc-b"><span>TF Production</span><span>Valable <?= e($cadeau['validite']) ?></span></p>
-        <?php if ($noel): ?><span class="gc-ribbon">Noël <?= date('Y') ?></span><?php endif; ?>
-      </div>
+      <div class="gc-card-in"><img src="assets/img/cartes/<?= $une ?>.webp" alt="" width="900" height="568" fetchpriority="high"></div>
+    </div>
+  </section>
+
+  <section class="pf-head gc-models" aria-labelledby="gc-models-t">
+    <p class="eyebrow"><?= count($cadeau['modeles']) ?> modèles</p>
+    <h2 class="title" id="gc-models-t">Une carte pour <em>chaque occasion</em></h2>
+    <p class="lead">Choisissez le modèle qui va avec l'occasion et indiquez-le au moment du paiement. Il sera imprimé sur la carte, avec votre message.</p>
+    <div class="gc-grid">
+<?php foreach ($cadeau['modeles'] as $f => $nom): ?>
+      <figure class="gc-model">
+        <div class="gc-card"><div class="gc-card-in"><img src="assets/img/cartes/<?= $f ?>-s.webp" srcset="assets/img/cartes/<?= $f ?>-s.webp 520w, assets/img/cartes/<?= $f ?>.webp 900w" sizes="(max-width:760px) 92vw, (max-width:1100px) 45vw, 30vw" alt="Carte cadeau TF Production, modèle <?= e($nom) ?>" width="520" height="328" loading="lazy" decoding="async"></div></div>
+        <figcaption><?= e($nom) ?></figcaption>
+      </figure>
+<?php endforeach; ?>
     </div>
   </section>
 
@@ -73,8 +81,8 @@ include __DIR__ . '/partials/head.php';
     <p>La carte est déduite du prix, la personne règle simplement la différence. Si elle coûte moins, le reste peut servir pour une prochaine prestation.</p>
     <h2>Combien de temps est-elle valable ?</h2>
     <p><?= e(ucfirst($cadeau['validite'])) ?> à partir de la date d'achat.</p>
-    <h2>Je peux ajouter un message ?</h2>
-    <p>Oui, indiquez-le au moment du paiement : il sera écrit sur la carte.</p>
+    <h2>Je peux choisir le modèle et ajouter un message ?</h2>
+    <p>Oui : indiquez le modèle (Noël, anniversaire, naissance…) et votre message au moment du paiement, ils seront imprimés sur la carte.</p>
   </section>
 
   <section class="pf-cta">

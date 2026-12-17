@@ -23,7 +23,11 @@ $cadeau = [
     'stripe'   => '',
     'min'      => '30 €',
     'validite' => '1 an',
-    'montants' => [['50 €', 'Un coup de pouce pour une séance'], ['150 €', 'La formule Essentiel'], ['250 €', 'La formule Visibilité'], ['Libre', 'Le montant de votre choix']],
+    'montants' => [['50 €', 'Un coup de pouce pour une séance'], ['150 €', 'Une séance photo'], ['250 €', 'Photos et vidéo'], ['Libre', 'Le montant de votre choix']],
+    // Modèles de carte (assets/img/cartes/<fichier>.webp) : fichier => nom affiché
+    'modeles'  => ['classique' => 'Classique', 'noel' => 'Noël', 'fetes' => 'Fêtes de fin d\'année', 'saint-valentin' => 'Saint-Valentin',
+                   'anniversaire' => 'Anniversaire', 'mariage' => 'Mariage', 'naissance' => 'Naissance', 'fete-des-meres' => 'Fête des mères',
+                   'fete-des-peres' => 'Fête des pères', 'paques' => 'Pâques', 'diplome' => 'Diplôme', 'retraite' => 'Retraite', 'merci' => 'Merci'],
 ];
 // Période de Noël : mise en avant de la carte cadeau sur l'accueil (du 1er novembre au 24 décembre)
 $md = (int) date('md');
@@ -38,13 +42,13 @@ $services = [
     ['Événements',      'Inaugurations, salons, spectacles : la captation complète, photo et vidéo.', 'p7'],
 ];
 
-// Formules [nom, prix, détails, mise en avant]
+// Formules [nom, prix, détails, mise en avant] : fourchettes de prix (à ajuster par Théo) ou « Sur devis »
 $formules = [
-    ['Essentiel',  '150 €', ['15 photos retouchées', '1 h à 1 h 30 sur place', 'Livraison sous 5 jours'], false],
-    ['Visibilité', '250 €', ['20 photos retouchées', '3 reels verticaux', 'Environ 3 h sur place'], true],
-    ['Signature',  '350 €', ['20 photos retouchées', '8 reels verticaux', 'Environ 4 h sur place'], false],
+    ['Essentiel',  '150 – 200 €', ['15 photos retouchées', '1 h à 1 h 30 sur place', 'Livraison sous 5 jours'], false],
+    ['Visibilité', '250 – 350 €', ['20 photos retouchées', '3 reels verticaux', 'Environ 3 h sur place'], true],
+    ['Signature',  'Sur devis', ['20 photos retouchées', '8 reels verticaux', 'Environ 4 h sur place'], false],
 ];
-$abonnement = ['100 € / mois', 'par réseau social', '200 € de mise en place, une seule fois'];
+$abonnement = ['Dès 100 €', 'par mois et par réseau social', 'Mise en place sur devis'];
 
 // Projets [titre, catégorie, image, année, format, à la une sur l'accueil]
 // Projets : un fichier JSON par projet dans contenu/projets/ (c'est ce que la future page Admin écrira).
