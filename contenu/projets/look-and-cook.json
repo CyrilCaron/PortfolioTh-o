@@ -1,0 +1,39 @@
+{
+  "ordre": 2,
+  "slug": "look-and-cook",
+  "dossier": "look-and-cook",
+  "titre": "Look & Cook",
+  "type": "video",
+  "categorie": "Web série",
+  "annee": "2026",
+  "client": "",
+  "lieu": "",
+  "livrables": "Épisode de 3 min",
+  "une": true,
+  "publie": true,
+  "couverture": "look-and-cook/001",
+  "apercu": "assets/video/look-and-cook-apercu.mp4",
+  "resume": "Un épisode d'émission culinaire tourné en cuisine : recette pas à pas, plans serrés et habillage graphique.",
+  "blocs": [
+    {
+      "type": "video",
+      "url": "assets/video/look-and-cook.mp4",
+      "poster": "look-and-cook/002",
+      "legende": "L'épisode complet"
+    },
+    {
+      "type": "texte",
+      "titre": "Le format",
+      "texte": "Une recette expliquée face caméra, entrecoupée de gros plans sur les gestes et les ingrédients, avec un générique et un logo animés."
+    },
+    {
+      "type": "grille",
+      "src": [
+        "look-and-cook/001",
+        "look-and-cook/003",
+        "look-and-cook/004",
+        "look-and-cook/005"
+      ]
+    }
+  ]
+}

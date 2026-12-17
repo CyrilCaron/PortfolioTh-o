@@ -1,0 +1,26 @@
+{
+  "ordre": 6,
+  "slug": "after-movie-tadao",
+  "dossier": "after-movie-tadao",
+  "titre": "After movie Tadao bus tour",
+  "type": "video",
+  "categorie": "After movie",
+  "annee": "",
+  "client": "",
+  "lieu": "",
+  "livrables": "",
+  "une": false,
+  "publie": true,
+  "couverture": "https://i.ytimg.com/vi/fUHoLzQyS_o/hqdefault.jpg",
+  "apercu": "",
+  "youtube": "fUHoLzQyS_o",
+  "resume": "L'after movie du Tadao bus tour.",
+  "blocs": [
+    {
+      "type": "video",
+      "url": "https://youtu.be/fUHoLzQyS_o",
+      "poster": "https://i.ytimg.com/vi/fUHoLzQyS_o/hqdefault.jpg",
+      "legende": ""
+    }
+  ]
+}

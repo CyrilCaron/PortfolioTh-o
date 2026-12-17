@@ -1,0 +1,39 @@
+{
+  "ordre": 1,
+  "slug": "pack-shot-lotus",
+  "dossier": "pack-shot-lotus",
+  "titre": "Pack shot Lotus",
+  "type": "video",
+  "categorie": "Publicité",
+  "annee": "2026",
+  "client": "Montres Lotus (projet)",
+  "lieu": "",
+  "livrables": "Film publicitaire de 36 s",
+  "une": true,
+  "publie": true,
+  "couverture": "pack-shot-lotus/002",
+  "apercu": "assets/video/lotus.mp4",
+  "resume": "Une publicité produit pour une montre Lotus : lumière rasante, macro et textes animés.",
+  "blocs": [
+    {
+      "type": "video",
+      "url": "assets/video/lotus.mp4",
+      "poster": "pack-shot-lotus/002",
+      "legende": "Le film complet"
+    },
+    {
+      "type": "texte",
+      "titre": "L'idée",
+      "texte": "Mettre en valeur une montre comme dans une publicité de marque : peu de lumière, beaucoup de reflets, et des gros plans qui montrent chaque détail.\n\nCadran, bracelet en cuir, étanchéité : chaque plan raconte une caractéristique du produit."
+    },
+    {
+      "type": "grille",
+      "src": [
+        "pack-shot-lotus/001",
+        "pack-shot-lotus/003",
+        "pack-shot-lotus/004",
+        "pack-shot-lotus/006"
+      ]
+    }
+  ]
+}

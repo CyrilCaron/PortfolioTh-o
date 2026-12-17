@@ -61,12 +61,11 @@ include __DIR__ . '/partials/head.php';
     <a class="btn" href="index.php#contact">Demander un devis <span aria-hidden="true">→</span></a>
   </section>
 
-  <footer class="foot pf-foot">
-    <span>© <?= date('Y') ?> TF Production</span>
-    <span>Bruay-la-Buissière · Hauts-de-France</span>
-    <a href="mentions-legales.php">Mentions légales</a>
-  </footer>
 </main>
+
+<footer class="site-foot">
+<?php include __DIR__ . '/partials/footer.php'; ?>
+</footer>
 
 
 <?php include __DIR__ . '/partials/foot.php'; ?>

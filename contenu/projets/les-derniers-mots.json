@@ -1,0 +1,26 @@
+{
+  "ordre": 3,
+  "slug": "les-derniers-mots",
+  "dossier": "les-derniers-mots",
+  "titre": "Les derniers mots",
+  "type": "video",
+  "categorie": "Court métrage",
+  "annee": "",
+  "client": "",
+  "lieu": "",
+  "livrables": "",
+  "une": false,
+  "publie": true,
+  "couverture": "https://i.ytimg.com/vi/r7JYuhyOPOg/hqdefault.jpg",
+  "apercu": "",
+  "youtube": "r7JYuhyOPOg",
+  "resume": "Un court métrage de fiction.",
+  "blocs": [
+    {
+      "type": "video",
+      "url": "https://youtu.be/r7JYuhyOPOg",
+      "poster": "https://i.ytimg.com/vi/r7JYuhyOPOg/hqdefault.jpg",
+      "legende": ""
+    }
+  ]
+}

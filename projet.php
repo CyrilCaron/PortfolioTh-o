@@ -69,12 +69,11 @@ include __DIR__ . '/partials/head.php';
     <a class="btn" href="index.php#contact">Demander un devis <span aria-hidden="true">→</span></a>
   </section>
 
-  <footer class="foot pf-foot">
-    <span>© <?= date('Y') ?> TF Production</span>
-    <a href="portfolio.php">Portfolio</a>
-    <a href="mentions-legales.php">Mentions légales</a>
-  </footer>
 </main>
+
+<footer class="site-foot">
+<?php include __DIR__ . '/partials/footer.php'; ?>
+</footer>
 
 <!-- Visionneuse -->
 <dialog class="lb" id="lb" aria-label="Visionneuse">

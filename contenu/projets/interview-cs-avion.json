@@ -1,0 +1,26 @@
+{
+  "ordre": 5,
+  "slug": "interview-cs-avion",
+  "dossier": "interview-cs-avion",
+  "titre": "Interview CS Avion",
+  "type": "video",
+  "categorie": "Interview",
+  "annee": "",
+  "client": "",
+  "lieu": "",
+  "livrables": "",
+  "une": false,
+  "publie": true,
+  "couverture": "https://i.ytimg.com/vi/k0noeLZYtQs/hqdefault.jpg",
+  "apercu": "",
+  "youtube": "k0noeLZYtQs",
+  "resume": "Une interview filmée pour le CS Avion.",
+  "blocs": [
+    {
+      "type": "video",
+      "url": "https://youtu.be/k0noeLZYtQs",
+      "poster": "https://i.ytimg.com/vi/k0noeLZYtQs/hqdefault.jpg",
+      "legende": ""
+    }
+  ]
+}

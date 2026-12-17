@@ -4,18 +4,38 @@ declare(strict_types=1);
 
 function e(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); }
 // Images en WebP, 3 tailles : '' = 1800 px, 'm' = 1000 px, 's' = 520 px
-function img(string $id, string $size = ''): string { return 'assets/img/' . $id . ($size ? '-' . $size : '') . '.webp'; }
-function srcset(string $id): string { return img($id, 's') . ' 520w, ' . img($id, 'm') . ' 1000w, ' . img($id) . ' 1800w'; }
+function img(string $id, string $size = ''): string { if (str_starts_with($id, 'http')) return $id; return 'assets/img/' . $id . ($size ? '-' . $size : '') . '.webp'; }
+function srcset(string $id): string { if (str_starts_with($id, 'http')) return $id . ' 480w'; return img($id, 's') . ' 520w, ' . img($id, 'm') . ' 1000w, ' . img($id) . ' 1800w'; }
 
 $site = [
     'nom'       => 'TF Production',
-    'roles'     => ['Photographe', 'Vidéaste', 'Social media'],
+    'roles'     => ['Photographe' => 'photo', 'Vidéaste' => 'video', 'Social media' => 'reseaux-sociaux'], // rôle => page univers
     'accroche'  => 'Photos, vidéos et réseaux sociaux pour les entreprises de Bruay-la-Buissière et 40 km autour.',
     'email'     => 'contact@tf-production.fr',
     'instagram' => 'https://www.instagram.com/',
+    // autres réseaux (pied de page) : remplacer par les vrais profils ; laisser '' pour masquer
+    'tiktok'    => 'https://www.tiktok.com/',
+    'linkedin'  => 'https://www.linkedin.com/',
+    'facebook'  => 'https://www.facebook.com/',
+    'youtube'   => 'https://www.youtube.com/',
     'malt'      => 'https://www.malt.fr/',
     'agenda'    => '#', // lien Calendly ou Google Agenda pour « Réserver un appel »
 ];
+
+// Carte cadeau : coller ici le lien Stripe (Payment Link « le client choisit le montant »).
+// Tant qu'il est vide, le bouton mène au formulaire de contact.
+$cadeau = [
+    'stripe'   => '',
+    'min'      => '10 €',
+    'validite' => '1 an',
+    // Modèles de carte (assets/img/cartes/<fichier>.webp) : fichier => nom affiché
+    'modeles'  => ['classique' => 'Classique', 'noel' => 'Noël', 'fetes' => 'Fêtes de fin d\'année', 'saint-valentin' => 'Saint-Valentin',
+                   'anniversaire' => 'Anniversaire', 'mariage' => 'Mariage', 'naissance' => 'Naissance', 'fete-des-meres' => 'Fête des mères',
+                   'fete-des-peres' => 'Fête des pères', 'paques' => 'Pâques', 'diplome' => 'Diplôme', 'retraite' => 'Retraite', 'merci' => 'Merci'],
+];
+// Période de Noël : mise en avant de la carte cadeau sur l'accueil (du 1er novembre au 24 décembre)
+$md = (int) date('md');
+$noel = $md >= 1101 && $md <= 1224;
 
 
 // Services : chaque colonne change la photo de fond au survol [titre, texte, image]
@@ -26,13 +46,13 @@ $services = [
     ['Événements',      'Inaugurations, salons, spectacles : la captation complète, photo et vidéo.', 'p7'],
 ];
 
-// Formules [nom, prix, détails, mise en avant]
+// Formules [nom, prix, détails, mise en avant] : fourchettes de prix (à ajuster par Théo) ou « Sur devis »
 $formules = [
-    ['Essentiel',  '150 €', ['15 photos retouchées', '1 h à 1 h 30 sur place', 'Livraison sous 5 jours'], false],
-    ['Visibilité', '250 €', ['20 photos retouchées', '3 reels verticaux', 'Environ 3 h sur place'], true],
-    ['Signature',  '350 €', ['20 photos retouchées', '8 reels verticaux', 'Environ 4 h sur place'], false],
+    ['Essentiel',  '150 – 200 €', ['15 photos retouchées', '1 h à 1 h 30 sur place', 'Livraison sous 5 jours'], false],
+    ['Visibilité', '250 – 350 €', ['20 photos retouchées', '3 reels verticaux', 'Environ 3 h sur place'], true],
+    ['Signature',  'Sur devis', ['20 photos retouchées', '8 reels verticaux', 'Environ 4 h sur place'], false],
 ];
-$abonnement = ['100 € / mois', 'par réseau social', '200 € de mise en place, une seule fois'];
+$abonnement = ['Dès 100 €', 'par mois et par réseau social', 'Mise en place sur devis'];
 
 // Projets [titre, catégorie, image, année, format, à la une sur l'accueil]
 // Projets : un fichier JSON par projet dans contenu/projets/ (c'est ce que la future page Admin écrira).

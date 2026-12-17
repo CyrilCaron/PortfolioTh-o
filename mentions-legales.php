@@ -35,11 +35,10 @@ include __DIR__ . '/partials/head.php';
     <p>Les informations envoyées via le formulaire de contact servent uniquement à répondre à votre demande. Elles ne sont ni revendues ni transmises. Vous pouvez demander leur suppression à tout moment par e-mail.</p>
   </section>
 
-  <footer class="foot pf-foot">
-    <span>© <?= date('Y') ?> TF Production</span>
-    <a href="portfolio.php">Portfolio</a>
-    <a href="index.php#contact">Contact</a>
-  </footer>
 </main>
+
+<footer class="site-foot">
+<?php include __DIR__ . '/partials/footer.php'; ?>
+</footer>
 
 <?php include __DIR__ . '/partials/foot.php'; ?>
