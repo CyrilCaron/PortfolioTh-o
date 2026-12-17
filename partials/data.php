@@ -26,9 +26,8 @@ $site = [
 // Tant qu'il est vide, le bouton mène au formulaire de contact.
 $cadeau = [
     'stripe'   => '',
-    'min'      => '30 €',
+    'min'      => '10 €',
     'validite' => '1 an',
-    'montants' => [['50 €', 'Un coup de pouce pour une séance'], ['150 €', 'Une séance photo'], ['250 €', 'Photos et vidéo'], ['Libre', 'Le montant de votre choix']],
     // Modèles de carte (assets/img/cartes/<fichier>.webp) : fichier => nom affiché
     'modeles'  => ['classique' => 'Classique', 'noel' => 'Noël', 'fetes' => 'Fêtes de fin d\'année', 'saint-valentin' => 'Saint-Valentin',
                    'anniversaire' => 'Anniversaire', 'mariage' => 'Mariage', 'naissance' => 'Naissance', 'fete-des-meres' => 'Fête des mères',

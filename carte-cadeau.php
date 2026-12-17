@@ -54,35 +54,36 @@ include __DIR__ . '/partials/head.php';
     </div>
   </section>
 
-  <section class="gc-amounts" aria-label="Exemples de montants">
-<?php foreach ($cadeau['montants'] as [$m, $l]): ?>
-    <a class="offer gc-amount" href="<?= e($lienAchat) ?>"<?= $cadeau['stripe'] ? ' data-no-tx rel="noopener"' : '' ?>>
-      <p class="price"><?= e($m) ?></p>
-      <p><?= e($l) ?></p>
-    </a>
-<?php endforeach; ?>
-  </section>
-
-  <section class="pf-head gc-steps">
+  <section class="pf-head gc-steps" aria-labelledby="gc-steps-t">
     <p class="eyebrow">Comment ça marche</p>
+    <h2 class="title" id="gc-steps-t">Offert en <em>4 étapes</em></h2>
     <ol>
       <li><strong>Vous choisissez le montant</strong><span>À partir de <?= e($cadeau['min']) ?>, sans plafond.</span></li>
       <li><strong>Vous payez en ligne</strong><span>Paiement sécurisé par carte bancaire.</span></li>
-      <li><strong>Vous recevez la carte par e-mail</strong><span>Sous 24 h, prête à imprimer ou à transférer.</span></li>
-      <li><strong>La personne choisit sa prestation</strong><span>Elle me contacte, on fixe la date ensemble.</span></li>
+      <li><strong>Vous recevez la carte</strong><span>Par e-mail sous 24 h, prête à imprimer ou à transférer.</span></li>
+      <li><strong>La personne choisit</strong><span>Elle me contacte, on fixe la prestation et la date ensemble.</span></li>
     </ol>
   </section>
 
-  <section class="pf-head page-text gc-faq">
-    <p class="eyebrow">Questions fréquentes</p>
-    <h2>Sur quelles prestations est-elle valable ?</h2>
-    <p>Toutes : séance photo, portrait, famille, mariage, événement, vidéo, reels, gestion des réseaux sociaux. C'est la personne qui reçoit la carte qui choisit.</p>
-    <h2>Et si la prestation coûte plus que la carte ?</h2>
-    <p>La carte est déduite du prix, la personne règle simplement la différence. Si elle coûte moins, le reste peut servir pour une prochaine prestation.</p>
-    <h2>Combien de temps est-elle valable ?</h2>
-    <p><?= e(ucfirst($cadeau['validite'])) ?> à partir de la date d'achat.</p>
-    <h2>Je peux choisir le modèle et ajouter un message ?</h2>
-    <p>Oui : indiquez le modèle (Noël, anniversaire, naissance…) et votre message au moment du paiement, ils seront imprimés sur la carte.</p>
+<?php
+$faq = [
+    ['Sur quelles prestations est-elle valable ?', 'Toutes : séance photo, portrait, famille, mariage, événement, vidéo, reels, gestion des réseaux sociaux. C\'est la personne qui reçoit la carte qui choisit.'],
+    ['Et si la prestation coûte plus que la carte ?', 'La carte est déduite du prix, la personne règle simplement la différence. Si elle coûte moins, le reste peut servir pour une prochaine prestation.'],
+    ['Combien de temps est-elle valable ?', ucfirst($cadeau['validite']) . ' à partir de la date d\'achat.'],
+    ['Je peux choisir le modèle et ajouter un message ?', 'Oui : indiquez le modèle (Noël, anniversaire, naissance…) et votre message au moment du paiement, ils seront imprimés sur la carte.'],
+];
+?>
+  <section class="pf-head gc-faq" aria-labelledby="gc-faq-t">
+    <div class="gc-faq-side">
+      <p class="eyebrow">Questions fréquentes</p>
+      <h2 class="title" id="gc-faq-t">Tout ce qu'il faut <em>savoir</em></h2>
+      <p>Une autre question ? <a class="link" href="index.php#contact">Écrivez-moi <span aria-hidden="true">→</span></a></p>
+    </div>
+    <div class="gc-faq-list">
+<?php foreach ($faq as $i => [$q, $r]): ?>
+      <details<?= $i === 0 ? ' open' : '' ?>><summary><?= e($q) ?></summary><p><?= e($r) ?></p></details>
+<?php endforeach; ?>
+    </div>
   </section>
 
   <section class="pf-cta">
