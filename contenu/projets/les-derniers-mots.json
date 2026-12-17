@@ -1,10 +1,10 @@
 {
-  "ordre": 5,
-  "slug": "video-3",
-  "dossier": "video-3",
-  "titre": "Vidéo 3",
+  "ordre": 3,
+  "slug": "les-derniers-mots",
+  "dossier": "les-derniers-mots",
+  "titre": "Les derniers mots",
   "type": "video",
-  "categorie": "Vidéo",
+  "categorie": "Court métrage",
   "annee": "",
   "client": "",
   "lieu": "",
@@ -14,7 +14,7 @@
   "couverture": "https://i.ytimg.com/vi/r7JYuhyOPOg/hqdefault.jpg",
   "apercu": "",
   "youtube": "r7JYuhyOPOg",
-  "resume": "",
+  "resume": "Un court métrage de fiction.",
   "blocs": [
     {
       "type": "video",

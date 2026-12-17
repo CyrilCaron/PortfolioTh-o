@@ -1,10 +1,10 @@
 {
-  "ordre": 6,
-  "slug": "video-4",
-  "dossier": "video-4",
-  "titre": "Vidéo 4",
+  "ordre": 5,
+  "slug": "interview-cs-avion",
+  "dossier": "interview-cs-avion",
+  "titre": "Interview CS Avion",
   "type": "video",
-  "categorie": "Vidéo",
+  "categorie": "Interview",
   "annee": "",
   "client": "",
   "lieu": "",
@@ -14,7 +14,7 @@
   "couverture": "https://i.ytimg.com/vi/k0noeLZYtQs/hqdefault.jpg",
   "apercu": "",
   "youtube": "k0noeLZYtQs",
-  "resume": "",
+  "resume": "Une interview filmée pour le CS Avion.",
   "blocs": [
     {
       "type": "video",

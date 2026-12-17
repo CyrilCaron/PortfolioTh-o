@@ -1,11 +1,11 @@
 {
   "ordre": 4,
-  "slug": "video-2",
-  "dossier": "video-2",
-  "titre": "Vidéo 2",
+  "slug": "integration-mmi-lens",
+  "dossier": "integration-mmi-lens",
+  "titre": "Intégration MMI Lens 2025-2026",
   "type": "video",
-  "categorie": "Vidéo",
-  "annee": "",
+  "categorie": "Événement",
+  "annee": "2025",
   "client": "",
   "lieu": "",
   "livrables": "",
@@ -14,7 +14,7 @@
   "couverture": "https://i.ytimg.com/vi/v37YyKe-i-c/hqdefault.jpg",
   "apercu": "",
   "youtube": "v37YyKe-i-c",
-  "resume": "",
+  "resume": "La vidéo de l'intégration MMI à Lens, promotion 2025-2026.",
   "blocs": [
     {
       "type": "video",

@@ -1,10 +1,10 @@
 {
-  "ordre": 7,
-  "slug": "video-5",
-  "dossier": "video-5",
-  "titre": "Vidéo 5",
+  "ordre": 6,
+  "slug": "after-movie-tadao",
+  "dossier": "after-movie-tadao",
+  "titre": "After movie Tadao bus tour",
   "type": "video",
-  "categorie": "Vidéo",
+  "categorie": "After movie",
   "annee": "",
   "client": "",
   "lieu": "",
@@ -14,7 +14,7 @@
   "couverture": "https://i.ytimg.com/vi/fUHoLzQyS_o/hqdefault.jpg",
   "apercu": "",
   "youtube": "fUHoLzQyS_o",
-  "resume": "",
+  "resume": "L'after movie du Tadao bus tour.",
   "blocs": [
     {
       "type": "video",
