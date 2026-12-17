@@ -153,11 +153,8 @@ include __DIR__ . '/partials/head.php';
     <a href="carte-cadeau.php">Carte cadeau</a>
   </nav>
 
-  <footer class="foot pf-foot">
-    <span>© <?= date('Y') ?> TF Production</span>
-    <a href="portfolio.php">Portfolio</a>
-    <a href="index.php#contact">Contact</a>
-    <a href="mentions-legales.php">Mentions légales</a>
+  <footer class="site-foot">
+<?php include __DIR__ . '/partials/footer.php'; ?>
   </footer>
 </main>
 

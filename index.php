@@ -237,19 +237,11 @@ include __DIR__ . '/partials/head.php';
         </div>
       </aside>
     </div>
-    <footer class="foot">
-      <span>© <?= date('Y') ?> TF Production</span>
-      <a href="portfolio.php">Portfolio</a>
-      <a href="photo">Photographe</a>
-      <a href="video">Vidéaste</a>
-      <a href="reseaux-sociaux">Réseaux sociaux</a>
-      <a href="entreprise">Entreprise</a>
-      <a href="mariage">Mariage</a>
-      <a href="portrait">Portrait</a>
-      <a href="carte-cadeau.php">Carte cadeau</a>
-      <a href="mentions-legales.php">Mentions légales</a>
-    </footer>
   </section>
+
+  <footer class="panel site-foot" data-bg="<?= $fonds['contact'] ?>">
+<?php $surAccueil = true; include __DIR__ . '/partials/footer.php'; ?>
+  </footer>
 
 </main>
 <?php include __DIR__ . '/partials/foot.php'; ?>

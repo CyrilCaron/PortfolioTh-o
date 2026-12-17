@@ -13,6 +13,11 @@ $site = [
     'accroche'  => 'Photos, vidéos et réseaux sociaux pour les entreprises de Bruay-la-Buissière et 40 km autour.',
     'email'     => 'contact@tf-production.fr',
     'instagram' => 'https://www.instagram.com/',
+    // autres réseaux (pied de page) : remplacer par les vrais profils ; laisser '' pour masquer
+    'tiktok'    => 'https://www.tiktok.com/',
+    'linkedin'  => 'https://www.linkedin.com/',
+    'facebook'  => 'https://www.facebook.com/',
+    'youtube'   => 'https://www.youtube.com/',
     'malt'      => 'https://www.malt.fr/',
     'agenda'    => '#', // lien Calendly ou Google Agenda pour « Réserver un appel »
 ];

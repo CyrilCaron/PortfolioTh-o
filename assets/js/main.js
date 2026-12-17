@@ -186,6 +186,7 @@
     function indexNow() {
       var mid = innerHeight / 2, idx = 0;
       panels.forEach(function (p, i) { if (p.getBoundingClientRect().top <= mid) idx = i; });
+      if (scrollY >= document.documentElement.scrollHeight - innerHeight - 2) idx = panels.length - 1; // tout en bas : pied de page
       return idx;
     }
     function scrollToY(y) {
