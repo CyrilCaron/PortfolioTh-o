@@ -91,6 +91,7 @@ include __DIR__ . '/partials/head.php';
 <?php endif; ?>
 
 <main class="pf" id="contenu">
+  <div class="un-hero">
   <section class="pf-head un-head">
     <a class="link pf-back" href="index.php"><span aria-hidden="true">←</span> TF Production</a>
     <p class="eyebrow"><?= e($u['menu']) ?> · Bruay-la-Buissière + 40 km</p>
@@ -104,6 +105,12 @@ include __DIR__ . '/partials/head.php';
     </div>
   </section>
 
+  </div>
+
+  <header class="un-sec">
+    <p class="eyebrow">Prestations</p>
+    <h2 class="title">Ce que je <em>réalise</em> pour vous</h2>
+  </header>
   <section class="cols un-cols" aria-label="Prestations">
 <?php foreach ($u['points'] as [$t, $d]): ?>
     <article class="col"><h3><?= e($t) ?></h3><p><?= e($d) ?></p></article>
@@ -111,7 +118,11 @@ include __DIR__ . '/partials/head.php';
   </section>
 
   <section class="un-offres">
-    <p class="eyebrow">Offres</p>
+    <header class="un-sec">
+      <p class="eyebrow">Offres</p>
+      <h2 class="title">Des formules <em>claires</em></h2>
+      <p class="lead">Une fourchette pour vous situer, un devis gratuit pour être précis.</p>
+    </header>
     <div class="offers un-offers" style="--n:<?= count($offres) + 1 ?>">
 <?php foreach ($offres as [$nom, $prix, $details, $vedette]): ?>
       <article class="offer<?= $vedette ? ' offer-star' : '' ?>">
@@ -133,7 +144,10 @@ include __DIR__ . '/partials/head.php';
 
 <?php if ($liste): ?>
   <section id="projets" class="un-projets">
-    <p class="eyebrow">Réalisations</p>
+    <header class="un-sec">
+      <p class="eyebrow">Réalisations</p>
+      <h2 class="title">Quelques <em>projets</em></h2>
+    </header>
     <div class="un-grid">
 <?php foreach ($liste as [$t, $c, $p, $y, $f, , $slug, $type]): ?>
       <a class="pf-item in<?= $type === 'video' ? ' is-video' : '' ?>" href="<?= lien_projet($slug) ?>">
