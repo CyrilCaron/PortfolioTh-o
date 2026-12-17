@@ -763,12 +763,12 @@ html.tx-intro .tx::before{opacity:.92}
 html.tx-intro main *,html.tx-intro main *::before,html.tx-intro main *::after{animation-play-state:paused !important}
 
 /* ---------- Pied de page commun (repris de l'ancien site) ---------- */
-.site-foot{position:relative;margin-top:40px;padding:72px var(--pad) 0;border-top:1px solid var(--line);
+.site-foot{position:relative;margin-top:40px;max-width:none;padding:72px var(--pad) 0;border-top:1px solid var(--line);
   background:linear-gradient(180deg,rgba(7,8,26,.55),rgba(4,5,16,.96) 40%);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .panel.site-foot{height:auto;min-height:0;margin:0;display:block;padding:96px calc(var(--pad) + 52px) 0 var(--pad)}
-.sf-main{display:grid;grid-template-columns:minmax(300px,1.5fr) .8fr .9fr 1.2fr;gap:48px;align-items:start;padding-bottom:64px}
+.sf-main{display:grid;max-width:1360px;margin:0 auto;grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr) minmax(0,.9fr) minmax(0,1.2fr);gap:48px;align-items:start;padding-bottom:64px}
 .sf-logo{display:flex;align-items:center;gap:18px;text-decoration:none;color:#fff}
-.sf-logo span{white-space:nowrap;font-family:var(--serif);font-size:clamp(30px,3vw,42px);font-weight:600;line-height:1}
+.sf-logo span{white-space:nowrap;font-family:var(--serif);font-size:clamp(26px,2.4vw,38px);font-weight:600;line-height:1}
 .sf-pitch{max-width:420px;margin:18px 0 26px;color:var(--mute);font-size:15px}
 .sf-ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .sf-ghost{display:inline-flex;align-items:center;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);
@@ -788,8 +788,9 @@ html.tx-intro main *,html.tx-intro main *::before,html.tx-intro main *::after{an
 .sf-card{padding:30px;border-radius:var(--radius);border:1px solid rgba(255,255,255,.14);
   background:linear-gradient(160deg,rgba(194,214,255,.12),rgba(255,255,255,.03));
   box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 20px 50px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%)}
+.sf-card .btn{white-space:nowrap}
 .sf-card p:not(.eyebrow){margin:0 0 22px;color:var(--mute);font-size:15px}
-.sf-bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;padding:22px 0 calc(22px + env(safe-area-inset-bottom));border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+.sf-bar{max-width:1360px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;padding:22px 0 calc(22px + env(safe-area-inset-bottom));border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
 .sf-bar a{text-decoration:none;color:var(--ink)}
 .sf-bar a:hover{color:var(--sky)}
 .sf-bar i{margin:0 14px;font-style:normal;opacity:.4}

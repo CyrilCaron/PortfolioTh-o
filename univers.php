@@ -160,9 +160,10 @@ include __DIR__ . '/partials/head.php';
     <a href="carte-cadeau.php">Carte cadeau</a>
   </nav>
 
-  <footer class="site-foot">
-<?php include __DIR__ . '/partials/footer.php'; ?>
-  </footer>
 </main>
+
+<footer class="site-foot">
+<?php include __DIR__ . '/partials/footer.php'; ?>
+</footer>
 
 <?php include __DIR__ . '/partials/foot.php'; ?>
